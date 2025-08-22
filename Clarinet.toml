@@ -5,9 +5,19 @@ authors = []
 telemetry = true
 cache_dir = "./.cache"
 
-# [contracts.counter]
-# path = "contracts/counter.clar"
-# epoch = "latest"
+[contracts.campaign-registry]
+path = "contracts/campaign-registry.clar"
+epoch = "latest"
+
+[contracts.voucher-nft]
+path = "contracts/voucher-nft.clar"
+epoch = "latest"
+depends_on = ["campaign-registry"]
+
+[contracts.treasury-router]
+path = "contracts/treasury-router.clar"
+epoch = "latest"
+depends_on = ["campaign-registry", "voucher-nft"]
 
 [repl.analysis]
 passes = ["check_checker"]
